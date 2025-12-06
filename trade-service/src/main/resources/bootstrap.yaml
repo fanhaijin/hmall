@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: trade-service
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      config:
+        file-extension: yaml
+        shared-configs:
+          - dataId: shared-seata.yaml
+        server-addr: 192.168.150.200:8848

@@ -1,0 +1,48 @@
+server:
+  port: 8082
+  tomcat:
+    threads:
+      max: 50
+    accept-count: 50
+    max-connections: 100
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp连接池支持
+  sentinel:
+    enabled: true
+hm:
+  swagger:
+    title: "黑马商城购物车服务接口文档"
+    package: com.hmall.cart.controller
+  db:
+    database: hm-cart
+# 添加购物车配置
+  cart:
+    maxItems: 10
+spring:
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8090 #sentinel控制台地址
+      http-method-specify: true #是否设置请求方式为资源名称
+  datasource:
+    url: jdbc:mysql://${hm.db.host}:3306/hm-cart?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: ${hm.db.pw}
+  rabbitmq:
+    host: 192.168.150.200
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  global-config:
+    db-config:
+      update-strategy: not_null
+      id-type: auto
+logging:
+  level:
+    com.hmall: debug
